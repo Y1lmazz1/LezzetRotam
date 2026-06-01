@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LezzetRotam — Gurme Rehberi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assents/style.css" />
+</head>
+<body>
+
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+        </div>
+        <span class="logo-text">LezzetRotam</span>
+      </div>
+      <nav class="city-nav" id="cityTabs"></nav>
+      <div class="header-right">
+        <div class="status-dot"></div>
+        <span class="status-text">Canlı</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-eyebrow">Yapay Zeka Destekli</div>
+      <h1 class="hero-title">Damak tadına özel<br><em>restoran deneyimi</em></h1>
+      <p class="hero-sub">Türkiye'nin 5 büyük şehrinde binlerce yorum analiz edildi.<br>Sana en uygun mekanı bul.</p>
+
+      <div class="search-hero">
+        <div class="search-inner">
+          <svg class="search-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" id="searchInput" class="search-field" placeholder="İzmir'de deniz manzaralı romantik bir yer..." />
+          <button class="search-btn" id="searchBtn" onclick="getOneri()">
+            <span>Öner</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        <div class="search-tags">
+          <button class="tag" onclick="setTag('İstanbul\'da lezzetli bir kebapçı')">🥩 Kebap · İstanbul</button>
+          <button class="tag" onclick="setTag('İzmir\'de deniz manzaralı balık restoranı')">🐟 Balık · İzmir</button>
+          <button class="tag" onclick="setTag('Ankara\'da uygun fiyatlı ev yemeği')">🍲 Ev yemeği · Ankara</button>
+          <button class="tag" onclick="setTag('Antalya\'da romantik akşam yemeği')">🌹 Romantik · Antalya</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats-row" id="metricsArea">
+      <div class="stat-card skeleton"><span class="stat-val">—</span><span class="stat-lbl">Restoran</span></div>
+      <div class="stat-card skeleton"><span class="stat-val">—</span><span class="stat-lbl">Yorum</span></div>
+      <div class="stat-card skeleton"><span class="stat-val">—</span><span class="stat-lbl">Ort. puan</span></div>
+      <div class="stat-card skeleton"><span class="stat-val">5</span><span class="stat-lbl">Şehir</span></div>
+    </section>
+
+    <!-- ÖNERİ SONUÇLARI -->
+    <section id="oneriSection" class="results-section hidden">
+      <div class="section-head">
+        <h2 class="section-title" id="oneriTitle">Öneriler</h2>
+        <div class="section-line"></div>
+      </div>
+      <div id="oneriResults"></div>
+    </section>
+
+    <!-- ALT GRID: mevcut 3 kart -->
+    <div class="bottom-grid">
+
+      <!-- Yorum Analizi -->
+      <section class="glass-card">
+        <div class="card-header">
+          <div class="card-icon sentiment-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3 class="card-title">Yorum Analizi</h3>
+        </div>
+        <p class="card-desc">Yorumunuzu yapay zeka ile analiz edin</p>
+        <div class="model-toggle">
+          <button class="model-btn active" id="btnBaseline" onclick="setModel('baseline')">Baseline</button>
+          <button class="model-btn" id="btnBert" onclick="setModel('bert')">BERTurk</button>
+        </div>
+        <textarea id="sentimentInput" class="glass-textarea" placeholder="Yemekler harikaydı ama servis çok yavaştı..."></textarea>
+        <button class="action-btn" onclick="getSentiment()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Analiz Et
+        </button>
+        <div id="sentimentResult" class="result-area"></div>
+      </section>
+
+      <!-- Aspect Analizi -->
+      <section class="glass-card">
+        <div class="card-header">
+          <div class="card-icon aspect-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <h3 class="card-title">Detaylı Analiz</h3>
+        </div>
+        <p class="card-desc">Lezzet, hizmet, atmosfer ve fiyat bazlı analiz</p>
+        <textarea id="aspectInput" class="glass-textarea" placeholder="Yemekler nefisti ama ortam çok gürültüldü ve fiyatlar biraz pahalıydı..."></textarea>
+        <button class="action-btn" onclick="getAspect()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          Analiz Et
+        </button>
+        <div id="aspectResult" class="result-area"></div>
+      </section>
+
+      <!-- Şehir Grafiği -->
+      <section class="glass-card chart-card">
+        <div class="card-header">
+          <div class="card-icon chart-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </div>
+          <h3 class="card-title">Şehir Puanları</h3>
+        </div>
+        <div id="chartArea" class="chart-area"></div>
+      </section>
+
+    </div>
+
+    <!-- ── GEMİNİ AI ÖZELLİKLERİ GRID ── -->
+    <div class="ai-section-head">
+      <div class="ai-section-line"></div>
+      <span class="ai-section-title">✨</span>
+      <div class="ai-section-line"></div>
+    </div>
+
+    <div class="ai-grid">
+
+     
+
+      <!-- 2. Öneri Açıklaması -->
+      <section class="glass-card ai-card">
+        <div class="card-header">
+          <div class="card-icon ai-icon-explain">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <h3 class="card-title">Neden Önerildi?</h3>
+        </div>
+        <p class="card-desc">Restoran ve arama isteğinizi girin, AI neden önerildiğini açıklasın</p>
+        <input type="text" id="aciklamaRestoran" class="glass-input" placeholder="Restoran adı" style="margin-bottom:8px"/>
+        <input type="text" id="aciklamaIstek" class="glass-input" placeholder="Arama isteğiniz (örn: romantik akşam yemeği)" />
+        <button class="action-btn ai-btn" onclick="oneriAcikla()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Açıkla
+        </button>
+        <div id="aciklamaResult" class="result-area"></div>
+      </section>
+
+      <!-- 3. Benzer Restoran Bul -->
+      <section class="glass-card ai-card">
+        <div class="card-header">
+          <div class="card-icon ai-icon-similar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
+          </div>
+          <h3 class="card-title">Benzer Restoran Bul</h3>
+        </div>
+        <p class="card-desc">Beğendiğiniz bir restorana benzer alternatifleri Gemini önersin</p>
+        <input type="text" id="benzerRestoran" class="glass-input" placeholder="Restoran adı" style="margin-bottom:8px"/>
+        <input type="text" id="benzerSehir" class="glass-input" placeholder="Şehir (örn: İstanbul)" />
+        <button class="action-btn ai-btn" onclick="benzerBul()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Benzer Bul
+        </button>
+        <div id="benzerResult" class="result-area"></div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <span>LezzetRotam v2.3</span>
+    <span class="footer-sep">·</span>
+    <span>BERTurk + TF-IDF + Gemini AI</span>
+    <span class="footer-sep">·</span>
+    <span>31.389 yorum analiz edildi</span>
+  </footer>
+  <script src="assents/config.js"></script>
+  <script src="assents/script.js"></script>
+</body>
+</html>
